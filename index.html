@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Fresh Graduate</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .soft-gradient {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .hero-background {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            position: relative;
+        }
+        
+        .hero-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .hero-background::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            animation: drift 20s linear infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(1deg); }
+            66% { transform: translateY(-10px) rotate(-1deg); }
+        }
+        
+        @keyframes drift {
+            0% { transform: translateX(0px); }
+            100% { transform: translateX(60px); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .skill-bar {
+            height: 8px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 4px;
+            transition: width 0.8s ease;
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            font-weight: 300;
+        }
+        
+        .cert-badge {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .cert-badge:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="bg-gray-50"><!-- Navigation -->
+  <nav class="bg-white shadow-sm fixed w-full top-0 z-50">
+   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+     <div class="font-bold text-xl text-gray-800" id="nav-name">
+      Sumit Bhagat
+     </div>
+     <div class="hidden md:flex space-x-8"><a href="#home" class="text-gray-600 hover:text-purple-600 transition-colors">Home</a> <a href="#about" class="text-gray-600 hover:text-purple-600 transition-colors">About</a> <a href="#skills" class="text-gray-600 hover:text-purple-600 transition-colors">Skills</a> <a href="#projects" class="text-gray-600 hover:text-purple-600 transition-colors">Projects</a> <a href="#certifications" class="text-gray-600 hover:text-purple-600 transition-colors">Certifications</a> <a href="#contact" class="text-gray-600 hover:text-purple-600 transition-colors">Contact</a>
+     </div><button class="md:hidden text-gray-600" onclick="toggleMobileMenu()"> <i class="fas fa-bars"></i> </button>
+    </div>
+   </div>
+   <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+    <div class="px-2 pt-2 pb-3 space-y-1"><a href="#home" class="block px-3 py-2 text-gray-600" onclick="closeMobileMenu()">Home</a> <a href="#about" class="block px-3 py-2 text-gray-600" onclick="closeMobileMenu()">About</a> <a href="#skills" class="block px-3 py-2 text-gray-600" onclick="closeMobileMenu()">Skills</a> <a href="#projects" class="block px-3 py-2 text-gray-600" onclick="closeMobileMenu()">Projects</a> <a href="#certifications" class="block px-3 py-2 text-gray-600" onclick="closeMobileMenu()">Certifications</a> <a href="#contact" class="block px-3 py-2 text-gray-600" onclick="closeMobileMenu()">Contact</a>
+    </div>
+   </div>
+  </nav>
+  
+  <!-- Hero Section -->
+  <section id="home" class="hero-background min-h-screen flex items-center pt-16 relative overflow-hidden">
+   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 hero-content">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+
+   <div class="animate-fade-in">
+  <h1 class="text-5xl md:text-6xl font-bold text-white mb-4 drop-shadow-lg" id="hero-name">Sumit Bhagat</h1>
+  <h2 class="text-2xl md:text-3xl text-yellow-300 font-medium mb-6 drop-shadow-md" id="hero-profession">Aspiring Data Analyst</h2>
+  <p class="text-xl text-white mb-8 leading-relaxed drop-shadow-md opacity-90" id="hero-tagline">
+    Turning ideas into reality through creativity and code.
+  </p>
+
+  <div class="flex flex-col sm:flex-row gap-4">
+    <!-- Download Resume Button -->
+    <a href="https://drive.google.com/file/d/1gYTvKmgDKt-d0K34mcl8nzpKyjOJTRzs/view?usp=sharing"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="bg-white text-purple-700 px-8 py-3 rounded-full font-medium hover:bg-yellow-300 hover:text-purple-800 transition-all duration-300 flex items-center justify-center shadow-lg hover:shadow-xl transform hover:scale-105">
+      <i class="fas fa-download mr-2"></i> Download Resume
+    </a>
+
+    <!-- Let's Connect Button -->
+    <button
+      class="border-2 border-white text-white px-8 py-3 rounded-full font-medium hover:bg-white hover:text-purple-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
+      onclick="scrollToSection('contact')">
+      Let's Connect
+    </button>
+  </div>
+</div>
+
+
+
+     <div class="flex justify-center relative">
+      <div class="profile-image relative z-10 shadow-2xl"><img src="mypicture.png" alt="profile_picture"></i>
+      </div><!-- Floating geometric shapes -->
+      <div class="absolute top-10 left-10 w-16 h-16 bg-yellow-300 rounded-full opacity-20 animate-bounce" style="animation-delay: 0s;"></div>
+      <div class="absolute bottom-20 right-5 w-12 h-12 bg-white rounded-lg opacity-30 animate-pulse" style="animation-delay: 1s;"></div>
+      <div class="absolute top-32 right-20 w-8 h-8 bg-pink-300 transform rotate-45 opacity-25 animate-spin" style="animation-duration: 8s;"></div>
+      <div class="absolute bottom-10 left-20 w-6 h-6 bg-blue-300 rounded-full opacity-30 animate-ping" style="animation-delay: 2s;"></div>
+     </div>
+    </div>
+   </div>
+  </section><!-- About Section -->
+  <section id="about" class="py-20 bg-white">
+   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+     <h2 class="text-4xl font-bold text-gray-800 mb-4">About Me</h2>
+     <div class="w-20 h-1 bg-purple-600 mx-auto rounded"></div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+     <div>
+      <p class="text-gray-700 leading-relaxed" id="about-intro">
+       Hi, I’m an Aspiring Data Analyst currently pursuing a B.Voc in Software Development. 
+       I have a strong foundation in data analysis and visualization, with skills in Excel, SQL,
+        Power BI, and Python. I enjoy transforming raw data into meaningful insights that help
+         in better decision-making. I’m passionate about continuous learning and 
+         excited to apply my skills to real-world analytics projects.
+        </p>
+     </div>
+     <div class="bg-gradient-to-br from-purple-50 to-blue-50 p-6 rounded-xl border border-purple-100 shadow-sm">
+      <h3 class="font-semibold text-gray-800 mb-4 flex items-center">
+       <div class="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center mr-3"><i class="fas fa-graduation-cap text-white text-sm"></i>
+       </div> Education</h3>
+      <div class="space-y-3">
+       <div class="flex items-center">
+        <div class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center mr-3"><i class="fas fa-book text-blue-600 text-xs"></i>
+        </div><span class="font-medium text-gray-800" id="degree-text">B.Vocational in Software Development</span>
+       </div>
+       <div class="flex items-center">
+        <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3"><i class="fas fa-university text-green-600 text-xs"></i>
+        </div><span class="text-gray-700" id="university-text">RTMNU, Nagpur</span>
+       </div>
+       <div class="flex items-center">
+        <div class="w-6 h-6 bg-orange-100 rounded-full flex items-center justify-center mr-3"><i class="fas fa-calendar text-orange-600 text-xs"></i>
+        </div><span class="text-gray-700" id="graduation-text">Complete in 2026</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Skills Section -->
+  <section id="skills" class="py-20 bg-gray-50">
+   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+     <h2 class="text-4xl font-bold text-gray-800 mb-4">Skills &amp; Expertise</h2>
+     <div class="w-20 h-1 bg-purple-600 mx-auto rounded"></div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-12"><!-- Technical Skills -->
+     <div class="bg-white p-8 rounded-xl shadow-sm border-2 border-purple-200 hover:border-purple-300 transition-colors">
+      <h3 class="text-2xl font-semibold text-gray-800 mb-6 flex items-center"><i class="fas fa-code text-purple-600 mr-3"></i> Technical Skills</h3>
+      <div class="space-y-6">
+       <div>
+        <div class="flex justify-between mb-2"><span class="font-medium text-gray-700">Power BI</span> <span class="text-sm text-gray-500">Intermediate</span>
+        </div>
+        <div class="bg-gray-200 rounded-full h-2">
+         <div class="skill-bar w-3/4"></div>
+        </div>
+       </div>
+       <div>
+        <div class="flex justify-between mb-2"><span class="font-medium text-gray-700">Excel</span> <span class="text-sm text-gray-500">Advanced</span>
+        </div>
+        <div class="bg-gray-200 rounded-full h-2">
+         <div class="skill-bar w-5/6"></div>
+        </div>
+       </div>
+       <div>
+        <div class="flex justify-between mb-2"><span class="font-medium text-gray-700">SQL</span> <span class="text-sm text-gray-500">Intermediate</span>
+        </div>
+        <div class="bg-gray-200 rounded-full h-2">
+         <div class="skill-bar w-4/5"></div>
+        </div>
+       </div>
+       <div>
+        <div class="flex justify-between mb-2"><span class="font-medium text-gray-700">Python</span> <span class="text-sm text-gray-500">Intermediate</span>
+        </div>
+        <div class="bg-gray-200 rounded-full h-2">
+         <div class="skill-bar w-3/4"></div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Soft Skills -->
+     <div class="bg-white p-8 rounded-xl shadow-sm border-2 border-purple-200 hover:border-purple-300 transition-colors">
+      <h3 class="text-2xl font-semibold text-gray-800 mb-6 flex items-center"><i class="fas fa-heart text-purple-600 mr-3"></i> Soft Skills</h3>
+      <div class="grid grid-cols-1 gap-4">
+       <div class="text-center p-4 bg-blue-200 rounded-lg">
+        <h4 class="font-medium text-gray-800">Communication</h4>
+       </div>
+       <div class="text-center p-4 bg-green-200 rounded-lg">
+        <h4 class="font-medium text-gray-800">Problem Solving</h4>
+       </div>
+       <div class="text-center p-4 bg-purple-200 rounded-lg">
+        <h4 class="font-medium text-gray-800">Teamwork</h4>
+       </div>
+       <div class="text-center p-4 bg-orange-200 rounded-lg">
+        <h4 class="font-medium text-gray-800">Adaptability</h4>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  
+  
+
+  <!-- Projects Section -->
+<!-- Projects Section -->
+<section id="projects" class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl font-bold text-gray-800 mb-4">Projects & Portfolio</h2>
+      <div class="w-20 h-1 bg-purple-600 mx-auto rounded"></div>
+      <p class="text-gray-600 mt-4">Academic and personal projects showcasing my skills</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- Project 1 -->
+      <div class="bg-white rounded-xl shadow-sm border card-hover">
+        <img src="Img1.png" class="h-48 w-full object-cover rounded-t-xl" alt="AtliQ Dashboard">
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">AtliQ Mart - Supply Chain Dashboard</h3>
+          <p class="text-gray-600 mb-4">
+            A Power BI dashboard showcasing supply chain KPIs, delivery efficiency, and OTIF metrics.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">Power BI</span>
+            <span class="px-3 py-1 bg-purple-100 text-purple-800 text-sm rounded-full">Excel</span>
+          </div>
+
+          <div class="flex gap-3">
+            <button onclick="window.open('https://github.com/sumitbhagat1x/supply_chain_powerbi_dashboard','_blank')" 
+              class="flex-1 bg-purple-600 text-white py-2 rounded-lg text-sm hover:bg-purple-700">
+              <i class="fab fa-github mr-2"></i> GitHub
+            </button>
+
+            <button onclick="window.open('https://github.com/sumitbhagat1x/supply_chain_powerbi_dashboard','_blank')" 
+              class="flex-1 border border-purple-600 text-purple-600 py-2 rounded-lg text-sm hover:bg-purple-50">
+              <i class="fas fa-external-link-alt mr-2"></i> Demo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="bg-white rounded-xl shadow-sm border card-hover">
+        <img src="Img2.png" class="h-48 w-full object-cover rounded-t-xl" alt="Coffee Shop SQL">
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Coffee Shop Expansion (SQL)</h3>
+          <p class="text-gray-600 mb-4">
+            SQL project analyzing 10,000+ rows to identify top cities for expansion using CTEs and window functions.
+          </p>
+
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="px-3 py-1 bg-orange-100 text-orange-800 text-sm rounded-full">SQL</span>
+            <span class="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">Excel</span>
+          </div>
+
+          <div class="flex gap-3">
+            <button onclick="window.open('https://github.com/sumitbhagat1x/sql_monday_coffee_expansion','_blank')" 
+              class="flex-1 bg-purple-600 text-white py-2 rounded-lg text-sm hover:bg-purple-700">
+              <i class="fab fa-github mr-2"></i> GitHub
+            </button>
+
+            <button onclick="window.open('https://github.com/sumitbhagat1x/sql_monday_coffee_expansion','_blank')" 
+              class="flex-1 border border-purple-600 text-purple-600 py-2 rounded-lg text-sm hover:bg-purple-50">
+              <i class="fas fa-external-link-alt mr-2"></i> Live Demo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="bg-white rounded-xl shadow-sm border card-hover">
+        <img src="Img3.png" class="h-48 w-full object-cover rounded-t-xl" alt="Coffee Shop Sales">
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">Coffee Shop Sales Analysis</h3>
+          <p class="text-gray-600 mb-4">
+            Designed a dynamic Excel dashboard using Pivot Tables & Power Query to automate sales reporting.
+          </p>
+
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="px-3 py-1 bg-red-100 text-red-800 text-sm rounded-full">Excel</span>
+            <span class="px-3 py-1 bg-green-100 text-green-800 text-sm rounded-full">Pivot Tables</span>
+            <span class="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">Power Query</span>
+          </div>
+
+          <div class="flex gap-3">
+            <button onclick="window.open('https://github.com/sumitbhagat1x/excel-coffee_sales-analysis/tree/main','_blank')" 
+              class="flex-1 bg-purple-600 text-white py-2 rounded-lg text-sm hover:bg-purple-700">
+              <i class="fab fa-github mr-2"></i> GitHub
+            </button>
+
+            <button onclick="window.open('https://github.com/sumitbhagat1x/excel-coffee_sales-analysis/tree/main','_blank')" 
+              class="flex-1 border border-purple-600 text-purple-600 py-2 rounded-lg text-sm hover:bg-purple-50">
+              <i class="fas fa-external-link-alt mr-2"></i> Live Demo
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Certifications Section -->
+  <section id="certifications" class="py-20 bg-gray-50">
+   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+     <h2 class="text-4xl font-bold text-gray-800 mb-4">Certifications &amp; Training</h2>
+     <div class="w-20 h-1 bg-purple-600 mx-auto rounded"></div>
+     <p class="text-gray-600 mt-4">Professional certifications and continuous learning</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- Certification 1 -->
+    <div class="bg-white p-6 rounded-xl shadow-sm border card-hover">
+  <div class="flex items-start gap-4">
+    <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+      <i class="fas fa-certificate text-2xl text-blue-600"></i>
+    </div>
+    <div class="flex-1">
+      <h3 class="text-xl font-semibold text-gray-800 mb-2">
+        Complete Data Analyst Bootcamp From Basics To Advanced
+      </h3>
+      <p class="text-purple-600 font-medium mb-2">Udemy</p>
+      <p class="text-gray-600 text-sm mb-3">
+        Acquired hands-on experience in data cleaning, visualization, and insights generation using industry-relevant tools and techniques.
+      </p>
+      <div class="flex items-center justify-between">
+        <span class="text-sm text-gray-500">Completed: September 2025</span>
+
+        <a href="https://www.udemy.com/certificate/UC-f3c1f0e0-0239-47df-a11d-a5cbd8b44a52/" target="_blank" rel="noopener noreferrer" 
+           class="text-purple-600 hover:text-purple-700 text-sm font-medium flex items-center">
+          <i class="fas fa-external-link-alt mr-1"></i>View Certificate
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+     <!-- Certification 2 -->
+  <div class="bg-white p-6 rounded-xl shadow-sm border card-hover">
+  <div class="flex items-start gap-4">
+    <div class="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+      <i class="fas fa-code text-2xl text-green-600"></i>
+    </div>
+    <div class="flex-1">
+      <h3 class="text-xl font-semibold text-gray-800 mb-2">SQL HackerRank Intermediate</h3>
+      <p class="text-purple-600 font-medium mb-2">HackerRank</p>
+      <p class="text-gray-600 text-sm mb-3">
+        Gained practical experience in writing and optimizing SQL queries through HackerRank’s intermediate-level assessments.
+      </p>
+      <div class="flex items-center justify-between">
+        <span class="text-sm text-gray-500">Completed: September 2025</span>
+        <a href="https://www.hackerrank.com/certificates/iframe/da5e86174184" target="_blank" rel="noopener noreferrer"
+           class="text-purple-600 hover:text-purple-700 text-sm font-medium flex items-center">
+          <i class="fas fa-external-link-alt mr-1"></i>View Certificate
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+  </section><!-- What I'm Learning Section -->
+  <section class="py-20 bg-white">
+   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+     <h2 class="text-4xl font-bold text-gray-800 mb-4">What I'm Learning Now</h2>
+     <div class="w-20 h-1 bg-purple-600 mx-auto rounded"></div>
+     <p class="text-gray-600 mt-4">Continuous learning and skill development</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+     <div class="text-center p-6 bg-blue-50 rounded-xl"><i class="fas fa-brain text-3xl text-blue-600 mb-4"></i>
+      <h3 class="font-semibold text-gray-800 mb-2">Machine Learning</h3>
+      <p class="text-gray-600 text-sm">Exploring algorithms and predictive modeling with scikit-learn</p>
+     </div>
+     <div class="text-center p-6 bg-purple-50 rounded-xl"><i class="fas fa-chart-bar text-3xl text-purple-600 mb-4"></i>
+      <h3 class="font-semibold text-gray-800 mb-2">Power BI — Building Dashboards &amp; Insights</h3>
+      <p class="text-gray-600 text-sm">Advanced dashboard creation and business intelligence reporting</p>
+     </div>
+     <div class="text-center p-6 bg-green-50 rounded-xl">
+      <div class="text-3xl mb-4">
+       🧮
+      </div>
+      <h3 class="font-semibold text-gray-800 mb-2">Statistics for Data Analysis</h3>
+      <p class="text-gray-600 text-sm">Statistical methods and hypothesis testing for data insights</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- Contact Section -->
+  <section id="contact" class="py-20 bg-gray-50">
+   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+     <h2 class="text-4xl font-bold text-gray-800 mb-4">Let's Connect</h2>
+     <div class="w-20 h-1 bg-purple-600 mx-auto rounded"></div>
+     <p class="text-gray-600 mt-4" id="contact-note-text">Open to internships | freelance | collaboration</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-12"><!-- Contact Form -->
+     <div class="bg-white p-8 rounded-xl shadow-sm border-2 border-purple-200 hover:border-purple-300 transition-colors">
+      <h3 class="text-2xl font-semibold text-gray-800 mb-6">Send me a message</h3>
+      
+
+    <form
+  id="contact-form"
+  action="https://formspree.io/f/myzbblnn"
+  method="POST"
+  class="space-y-6"
+>
+  <div>
+    <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
+    <input
+      type="text"
+      id="name"
+      name="name"
+      required
+      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+    />
+  </div>
+
+  <div>
+    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+    <input
+      type="email"
+      id="email"
+      name="_replyto"
+      required
+      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+    />
+  </div>
+
+  <div>
+    <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+    <textarea
+      id="message"
+      name="message"
+      rows="5"
+      required
+      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+    ></textarea>
+  </div>
+
+  <button
+    type="submit"
+    class="w-full bg-purple-600 text-white py-3 px-6 rounded-lg font-medium hover:bg-purple-700 transition-colors"
+  >
+    <i class="fas fa-paper-plane mr-2"></i> Send Message
+  </button>
+</form>
+
+
+
+      <div id="form-message" class="mt-4 p-4 rounded-lg hidden"></div>
+     </div><!-- Contact Info -->
+     
+     <div class="space-y-8">
+      <div>
+       <h3 class="text-2xl font-semibold text-gray-800 mb-6">Get in touch</h3>
+       <p class="text-gray-600 mb-6">I'm always excited to discuss new opportunities, collaborate on projects, or simply connect with fellow tech enthusiasts. Feel free to reach out!</p>
+      </div>
+
+    <div class="space-y-4">
+  <a href="mailto:sumitbhagat066@email.com" class="block">
+    <div class="flex items-center group cursor-pointer">
+      <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4 transition-all duration-300 group-hover:bg-purple-200 group-hover:scale-110 group-hover:shadow-lg">
+        <i class="fas fa-envelope text-purple-600 transition-all duration-300 group-hover:text-purple-700 group-hover:scale-110"></i>
+      </div>
+      <div class="transition-all duration-300 group-hover:translate-x-2">
+        <h4 class="font-medium text-gray-800 group-hover:text-purple-700 transition-colors duration-300">Email</h4>
+        <p class="text-gray-600 group-hover:text-gray-700 transition-colors duration-300">sumitbhagat066@email.com</p>
+      </div>
+    </div>
+  </a>
+</div>
+
+
+      <!-- Social Links -->
+      <div class="pt-6">
+  <h4 class="font-medium text-gray-800 mb-4">Follow me</h4>
+  <div class="flex space-x-4">
+    
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/sumit-bhagat-84926234b/" target="_blank" rel="noopener noreferrer">
+      <button class="w-12 h-12 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all duration-300 transform hover:scale-110 hover:shadow-lg hover:rotate-3 group">
+        <i class="fab fa-linkedin group-hover:scale-125 transition-transform duration-300"></i>
+      </button>
+    </a>
+
+    <!-- GitHub -->
+    <a href="https://github.com/sumitbhagat1x" target="_blank" rel="noopener noreferrer">
+      <button class="w-12 h-12 bg-gray-800 text-white rounded-lg hover:bg-gray-900 transition-all duration-300 transform hover:scale-110 hover:shadow-lg hover:-rotate-3 group">
+        <i class="fab fa-github group-hover:scale-125 transition-transform duration-300"></i>
+      </button>
+    </a>
+
+    <!-- Email -->
+    <a href="mailto:sumitbhagat066@email.com" target="_blank">
+      <button class="w-12 h-12 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-all duration-300 transform hover:scale-110 hover:shadow-lg hover:rotate-3 group">
+        <i class="fas fa-envelope group-hover:scale-125 transition-transform duration-300"></i>
+      </button>
+    </a>
+
+  </div>
+</div>
+
+     </div>
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer class="bg-gray-800 text-white py-8">
+   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+     <p class="text-gray-400">© 2025 Sumit Bhagat. Built with passion and code.</p>
+    </div>
+   </div>
+  </footer>
+  <script>
+        // Default configuration
+        const defaultConfig = {
+            full_name: "Sumit Bhagat",
+            profession: "Aspiring Data Analyst",
+            tagline: "Turning ideas into reality through creativity and code.",
+            about_intro: "Current B.Voc Software Development student with a passion for data analysis and problem-solving. I'm eager to apply my technical skills and fresh perspective to real-world challenges while continuously learning and growing in the tech industry.",
+            degree: "Bachelor of Vocation (B.Voc) in Software Development",
+            university: "RTMNU",
+            graduation_year: "Expected 2026",
+            motivational_quote: "Every expert was once a beginner. Every pro was once an amateur. Every icon was once an unknown.",
+            contact_note: "Open to internships | freelance | collaboration"
+        };
+
+        // Initialize Element SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig: defaultConfig,
+                onConfigChange: async (config) => {
+                    // Update hero section
+                    const heroName = document.getElementById('hero-name');
+                    const navName = document.getElementById('nav-name');
+                    const heroProfession = document.getElementById('hero-profession');
+                    const heroTagline = document.getElementById('hero-tagline');
+                    
+                    if (heroName) heroName.textContent = config.full_name || defaultConfig.full_name;
+                    if (navName) navName.textContent = config.full_name || defaultConfig.full_name;
+                    if (heroProfession) heroProfession.textContent = config.profession || defaultConfig.profession;
+                    if (heroTagline) heroTagline.textContent = config.tagline || defaultConfig.tagline;
+                    
+                    // Update about section
+                    const aboutIntro = document.getElementById('about-intro');
+                    const degreeText = document.getElementById('degree-text');
+                    const universityText = document.getElementById('university-text');
+                    const graduationText = document.getElementById('graduation-text');
+                    const quoteText = document.getElementById('quote-text');
+                    
+                    if (aboutIntro) aboutIntro.textContent = config.about_intro || defaultConfig.about_intro;
+                    if (degreeText) degreeText.textContent = config.degree || defaultConfig.degree;
+                    if (universityText) universityText.textContent = config.university || defaultConfig.university;
+                    if (graduationText) graduationText.textContent = config.graduation_year || defaultConfig.graduation_year;
+                    if (quoteText) quoteText.textContent = config.motivational_quote || defaultConfig.motivational_quote;
+                    
+                    // Update contact section
+                    const contactNoteText = document.getElementById('contact-note-text');
+                    if (contactNoteText) contactNoteText.textContent = config.contact_note || defaultConfig.contact_note;
+                },
+                mapToCapabilities: (config) => ({
+                    recolorables: [],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["full_name", config.full_name || defaultConfig.full_name],
+                    ["profession", config.profession || defaultConfig.profession],
+                    ["tagline", config.tagline || defaultConfig.tagline],
+                    ["about_intro", config.about_intro || defaultConfig.about_intro],
+                    ["degree", config.degree || defaultConfig.degree],
+                    ["university", config.university || defaultConfig.university],
+                    ["graduation_year", config.graduation_year || defaultConfig.graduation_year],
+                    ["motivational_quote", config.motivational_quote || defaultConfig.motivational_quote],
+                    ["contact_note", config.contact_note || defaultConfig.contact_note]
+                ])
+            });
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Close mobile menu
+        function closeMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Add smooth scrolling to all navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Contact form handling
+    document.getElementById('contact-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const form = e.target;
+  const formMessage = document.getElementById('form-message');
+
+  try {
+    const response = await fetch(form.action, {
+      method: form.method,
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
+      formMessage.className = 'mt-4 p-4 rounded-lg bg-green-100 text-green-800';
+      formMessage.textContent = '✅ Thank you for your message! I’ll get back to you soon.';
+      formMessage.classList.remove('hidden');
+      form.reset();
+    } else {
+      formMessage.className = 'mt-4 p-4 rounded-lg bg-red-100 text-red-800';
+      formMessage.textContent = '❌ Oops! Something went wrong. Please try again.';
+      formMessage.classList.remove('hidden');
+    }
+  } catch (error) {
+    formMessage.className = 'mt-4 p-4 rounded-lg bg-red-100 text-red-800';
+    formMessage.textContent = '⚠️ Network error. Please try again later.';
+    formMessage.classList.remove('hidden');
+  }
+
+  setTimeout(() => {
+    formMessage.classList.add('hidden');
+  }, 5000);
+});
+
+
+        // Animate skill bars on scroll
+        function animateSkillBars() {
+            const skillBars = document.querySelectorAll('.skill-bar');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.width = entry.target.classList.contains('w-3/4') ? '75%' :
+                                                   entry.target.classList.contains('w-4/5') ? '80%' :
+                                                   entry.target.classList.contains('w-5/6') ? '83%' :
+                                                   entry.target.classList.contains('w-3/5') ? '60%' :
+                                                   entry.target.classList.contains('w-2/5') ? '40%' : '0%';
+                    }
+                });
+            });
+            
+            skillBars.forEach(bar => observer.observe(bar));
+        }
+
+        // Initialize animations when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            animateSkillBars();
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'997b2d0a44067e79',t:'MTc2MTk5Nzg0MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
